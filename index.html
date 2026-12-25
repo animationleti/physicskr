@@ -1,0 +1,699 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Поликарпов Петр"><title>Физика • Генератор задач</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- шрифты подгружаются, не задерживая страницу: пока их нет, текст виден системным шрифтом -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17233a;font:16px/1.45 Arial,sans-serif}main,nav{width:min(1150px,93%);margin:auto}header{background:white;border-bottom:1px solid #dfe4ec}nav,.row,button,.brand,.tools,.line{display:flex;align-items:center;gap:12px}nav,.row{justify-content:space-between}nav{height:76px}.brand{font-size:22px;letter-spacing:-.7px;font-weight:bold}.brand svg{background:#275bf5;border-radius:11px;padding:6px;width:39px;height:39px}button,select{cursor:pointer;background:white;border:1px solid #d5dce7;border-radius:10px;font:600 15px Arial;color:inherit;padding:0 16px;height:43px;justify-content:center;gap:9px}button:hover,select:hover{background:#edf2ff}button svg{width:19px;height:19px}.primary{background:#255af1;color:white;border:0;height:47px;padding:0 21px;box-shadow:0 3px 6px #2453db25}.primary:hover{background:#1246d7}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1.3px}h2{font-size:20px;letter-spacing:-.5px}.top{margin:32px 0 23px}.top p{font-size:15px;color:#586982;margin-top:3px}.layout{display:grid;grid-template-columns:1.75fr 1fr;gap:20px}section,dialog{background:white;border:1px solid #dde3ec;border-radius:18px;padding:25px;box-shadow:0 3px 6px #19345204}figure{margin:0;display:flex;align-items:center;flex:1}figure svg{width:100%;display:block}.chart{display:flex;flex-direction:column}.small{color:#586982;font-size:14px}.tag{background:#edf3ff;color:#234fc6;padding:6px 11px;border-radius:8px;font-size:14px;font-weight:bold}hr{border:none;border-top:1px solid #e4e9f1;margin:20px 0}#given{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0;font-size:17px}i{font:italic 20px Georgia}sub{font:13px Georgia}.line{margin-top:12px;gap:14px}.line b{font-size:15px;min-width:55px}.line span{width:24px;height:3px;border-radius:3px}.questions{margin:20px 0 40px}.q{display:flex;gap:12px;margin-top:14px;align-items:baseline}.q b{background:#edf3ff;color:#2457d7;border-radius:8px;font-size:14px;padding:4px 9px}select{appearance:none;padding-right:37px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23344863' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}dialog{width:min(700px,94%);color:inherit}dialog::backdrop{background:#0b183960}textarea{width:100%;height:43vh;margin:17px 0;border:1px solid #d1d9e8;background:#f5f7fb;padding:12px;border-radius:10px;font:14px/1.5 monospace}dialog p{margin-top:12px}.close{padding:10px;border:none;font-size:24px}.chart .row{flex-wrap:wrap}
+@media(max-width:940px){.layout{grid-template-columns:1.4fr 1fr}section{padding:18px}#given{font-size:15px}.chart h2{font-size:18px}}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;gap:14px}.top{margin:22px 0 16px}h1{font-size:26px}.tools{gap:6px}.tools button{padding:0 10px}.brand{font-size:18px;gap:7px}.brand svg{width:33px;height:33px}.top .primary{padding:0 12px}.questions{margin-top:14px}nav{height:64px}.chart{padding:15px}.chart .row{gap:10px}select{font-size:14px;height:39px}figure{margin:10px -9px}.top p{font-size:13px}}
+@media(max-width:580px){.hide{display:none}.top{flex-wrap:wrap}.top .primary{font-size:14px;height:42px}.chart .row{display:grid}select{width:100%}.top h1{font-size:24px}.top p{max-width:170px}.brand{font-size:17px}.tools button{font-size:14px}.questions{padding:16px}.q{gap:8px}dialog{padding:16px}}
+@page{size:A4;margin:16mm}@media print{header,button,select,dialog{display:none!important}body{background:white;color:black}main{width:100%}.layout{display:block}.chart{padding:10px}figure{width:92%;margin:auto}section{break-inside:avoid;padding:14px;border:0;box-shadow:none}.top,.questions{margin:0}#given{grid-template-columns:repeat(4,1fr);margin:8px 0}.line{display:inline-flex;width:49%;margin-top:5px}hr{margin:9px 0}h1{font-size:25px}*{print-color-adjust:exact}}
+
+[hidden]{display:none!important}.tabs{display:flex;gap:6px;margin:22px 0 0;background:#e6ebf4;width:fit-content;padding:4px;border-radius:13px}.tabs button{background:none;border:none;color:#455676;height:38px;min-width:76px}.tabs [aria-pressed=true]{color:#1d50dc;background:white;box-shadow:0 1px 5px #1f31531c}.top{margin:20px 0}.task,details,#omit{margin-bottom:18px}.task{display:flex;align-items:center;justify-content:space-between;gap:24px}.task h2{display:flex;align-items:center;gap:13px}.task b{font-size:16px;background:#edf3ff;color:#2457d7;border-radius:9px;padding:5px 11px}.task p{margin:14px 0 0;max-width:670px;line-height:1.6}.task svg,.key svg{width:44%;max-height:300px;flex-shrink:0}.key svg{width:min(100%,480px);display:block}.key p{white-space:pre-line;margin-top:8px}.key{padding:18px 0;border-top:1px solid #dfe5eb}details{background:white;border:1px solid #dce5f1;border-radius:15px;padding:0 22px;margin-bottom:50px}summary{cursor:pointer;color:#2156d6;font-weight:bold;padding:19px 0}dialog label{display:block;margin-top:16px}.questions{margin-bottom:18px}
+@media screen and (max-width:800px){.task{display:block}.task svg{width:100%;margin-top:16px}.tabs{width:100%}.tabs button{flex:1;min-width:0;padding:0 12px}.top .primary{padding:0 11px}.top h1{font-size:22px}.top p{max-width:none}.top{gap:10px}.task h2{font-size:18px}.task p{font-size:16px}.task{padding:16px}.key{font-size:15px}}
+@media screen and (max-width:500px){.top .primary{width:100%}.top{flex-direction:column;align-items:stretch}.tabs button{font-size:14px}.chart .row{grid-template-columns:1fr}}
+@media print{.tabs,details:not([open]){display:none!important}.task{display:block;padding:9px 0;margin:0}.task p{margin:5px 0;font-size:14px;line-height:1.35}.task svg{display:block;margin:auto;width:65%;max-height:215px}.task h2,h2{font-size:17px}.task b{padding:0 4px}.task:nth-child(4),body:has(.tabs button:nth-child(2)[aria-pressed=true]) .task:nth-child(3),details[open]{break-before:page}.task:nth-child(3):last-child svg{max-height:165px}.chart figure{width:65%}.questions,.q,hr{margin:4px 0}.chart,section{padding:6px}.key{break-inside:avoid}.key svg{max-height:155px}details{border:none}.top{margin:0}.small,#given,.q{font-size:14px}}
+#guide{margin:18px 0;padding-bottom:8px}#guide h2{margin-bottom:12px}.method{border:0;border-top:1px solid #e4e9f1;border-radius:0;margin:0;padding:0}.method summary{padding:14px 0;font-size:16px}.method p{white-space:pre-line;line-height:1.75;padding:0 12px 18px;overflow-wrap:anywhere}dialog label+label{margin-top:7px}dialog input{accent-color:#255af1}
+@media print{#guide:not(:has(details[open])){display:none}#guide:has(details[open]){break-before:page;break-inside:auto}details.method[open]{break-before:auto;break-inside:avoid}.method p{font-size:14px;line-height:1.4}}
+.tabs{flex-wrap:wrap}
+#prototypePanel{margin:22px 0 42px}
+#prototypePanel h1{margin-bottom:5px}
+.prototype-input{margin:17px 0}
+.prototype-input label{display:block;font-weight:600}
+#prototypeInput{display:block;margin:8px 0 14px;min-height:180px;height:25vh}
+.prototype-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:17px}
+.prototype-controls label{font-size:14px}
+.prototype-controls select{display:block;margin-top:4px;max-width:100%}
+#prototypeStatus{margin-top:16px;min-height:1.45em;color:#33496f}
+.prototype-card{margin-bottom:14px}
+.prototype-card p{margin-top:8px}
+.prototype-card details{margin:12px 0 0;padding:0;border:0;border-top:1px solid #dfe5eb;border-radius:0}
+.prototype-card details p{margin:0 0 12px}
+#code:disabled{opacity:.5;cursor:default}
+@media print{.prototype-input,#prototypeStatus{display:none}.prototype-card{margin:12px 0;padding:10px 0}.prototype-card details[open]{break-before:auto}}
+
+.catalogue-header{align-items:flex-start;gap:14px;flex-wrap:wrap}
+.catalogue-header p{margin:4px 0 0}
+.prototype-input{padding-bottom:8px}
+.catalogue-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.catalogue-filter select{max-width:100%}
+.prototype-card footer{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.prototype-card footer button{font-size:14px}
+#prototypeCards{margin-bottom:26px}
+@media print{.catalogue-filter,.prototype-card footer{display:none}}
+/* Спокойный рабочий инструмент: холодно-серое поле, белые панели, один синий акцент.
+   Чертёжная сетка осталась только там, где она по делу, — внутри окон с чертежами. */
+:root {
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --sunk: #f6f8fa;
+  --ink: #17212b;
+  --muted: #64707d;
+  --line: #dfe4ea;
+  --line-2: #c5ced8;
+  --accent: #115398;
+  --accent-2: #0c4480;
+  --accent-soft: #9dbbd8;
+  --accent-tint: #e9f1f9;
+  --red: #d92d2d;
+  --good: #1a7f4e;
+  --warn: #a8650a;
+  --btn: #ffffff;
+  --btn-ink: #17212b;
+  --grid: #edf0f3;
+  --sheet: #d6262d;
+  --sheet-fill: #f2a3a6;
+  --tool: #8fa7c4;
+  --tool-fill: #e9f1f9;
+  --tool-edge: #115398;
+  --machine: #b3bbc4;
+  --machine-fill: #eef1f4;
+  --hit: #ff3b30;
+  --dim: #4a5662;
+  --sim-tool: #979da3;
+  --sim-tool-edge: #7b8288;
+  --sim-mach: #c4cad2;
+  --sim-mach-edge: #aeb4bb;
+  --sim-sheet: #ffffff;
+  --sim-sheet-edge: #2f3437;
+  --gauge: #ce9549;
+  --face: #ffb300;
+  --head: #ffffff;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(16, 32, 54, .05), 0 1px 1px rgba(16, 32, 54, .03);
+  --shadow-pop: 0 8px 24px rgba(16, 32, 54, .14);
+  --r: 10px;      /* панели */
+  --r-c: 8px;     /* кнопки и поля */
+  --f-display: "Manrope", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "JetBrains Mono", "Roboto Mono", Consolas, monospace;
+}
+
+body{font:14.5px/1.5 var(--f-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,summary,.brand,button,select{font-family:var(--f-display)}
+textarea,.key p,.line b,#given,figure text,pre,code{font-family:var(--f-mono)}
+@media screen{
+header{position:sticky;top:0;z-index:5;border-color:var(--line)}
+nav{width:100%;height:auto;padding:10px 16px;justify-content:start;gap:20px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;gap:10px}
+.brand svg{background:var(--accent);width:36px;height:36px;border-radius:8px}
+.tools{margin-left:auto;gap:8px}
+.tabs{gap:2px;background:none;padding:0;margin:0}
+.tabs button{font:600 14px var(--f-display);padding:8px 14px;min-width:0;color:var(--muted)}
+.tabs button:hover{background:var(--sunk);color:var(--ink)}
+.tabs [aria-pressed=true],.tag,.q b,.task b{color:var(--accent);background:var(--accent-tint);box-shadow:none}
+button,select,.primary,.top .primary{border-radius:8px;font-size:14px;height:38px;border-color:var(--line-2);padding-inline:14px;transition:background-color .15s}
+select{padding-right:36px;max-width:100%}
+button:hover,select:hover{background-color:var(--sunk)}
+.primary,.primary:hover{color:white;background:var(--accent);box-shadow:var(--shadow)}
+.primary:hover{background:var(--accent-2)}
+:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+main{width:min(1200px,calc(100% - 32px));padding-bottom:32px}
+h1,.top h1{font-size:24px;letter-spacing:-.02em}
+h2,.chart h2,.task h2,.method summary,summary{font:700 16px/1.4 var(--f-display);letter-spacing:-.005em}
+.top{margin:18px 0}.top p,.small,.catalogue-header p{color:var(--muted);font-size:14px}
+section,dialog,#answers,.prototype-input{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.layout{gap:16px;grid-template-columns: minmax(0,1.66fr) minmax(365px,1fr)}
+.chart .row{padding-bottom:12px;border-bottom:1px solid var(--line)}
+figure{margin:auto 0}figure svg{max-height:430px}
+#given{gap:8px;margin:14px 0;font-size:14px}
+#given div{background:var(--sunk);padding:10px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;white-space:nowrap}
+#given i{font:600 14px var(--f-mono);color:var(--accent)}
+hr{margin:16px 0;border-color:var(--line)}
+.line{gap:12px;margin:10px 0 0}.line b{font-size:14px}.tag{font:600 13px var(--f-body);padding:5px 9px}
+.questions,#guide,.task{margin:16px 0}.q{margin-top:10px}.q b{font-family:var(--f-mono)}
+.method summary{font-size:14px;color:var(--accent)}
+.task p{font-size:15px}
+textarea{background:var(--sunk);border-radius:8px}
+}
+@media screen and (max-width:910px){
+nav{gap:8px}.tabs{order:3;width:100%}.tabs button{flex:1}
+.layout{display:flex;flex-direction:column}figure svg{max-height:none}
+}
+@media screen and (max-width:540px){
+main{width:calc(100% - 20px)}nav{padding:8px 10px}.brand{font-size:17px;gap:6px}.brand svg{width:30px;height:30px}
+.tabs button{padding:5px;font-size:12px;flex:auto;height:34px}.tools button{padding:0 8px;font-size:12px;height:34px}
+.top{margin:12px 0}.top h1{font-size:21px}.top .primary{width:100%}
+section,.chart,#guide,#answers{padding:13px}#given,#given i{font-size:clamp(11px,3.35vw,14px)}
+#given div{padding:9px 2px}figure{margin:6px -9px}.chart .row{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+ .df{display:inline-grid;vertical-align:middle;text-align:center;font:italic 1.12em/1.15 "Times New Roman",serif;margin:4px 2px;color:var(--ink)}
+.df>span{padding:1px 3px}.df>span:first-child{border-bottom:1px solid currentColor}
+.key p:has(.df),.task p:has(.df){overflow-wrap:anywhere;white-space:pre-line}
+.method p:has(.df){line-height:1.55}
+@media print{.method p:has(.df){font-size:13px;line-height:1.25}}
+</style>
+<header><nav><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"><path d="M3 25V6M3 25H29M7 9Q14 21 27 20M7 4Q15 14 27 14"/></svg>Физика</div><div class="tabs"><button onclick="switchMode(1)">КР1</button><button onclick="switchMode(2)">КР2</button><button onclick="switchMode(3)">Термодинамика</button><button id="prototypeTab" aria-pressed="false">Из прототипа</button></div>
+<div class="tools"><button id="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span><span class="hide">Код </span>Wolfram</span></button><button onclick="print()" aria-label="Печать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v8H6zM17 11.5h2"/></svg><span class="hide">Печать</span></button></div></nav></header>
+<main><div id="regularContent"><div class="row top"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(12 12 12)"/><path stroke-width="3" stroke-linecap="round" d="M8 7h.01M12 12h.01M16 17h.01M7 15h.01M17 9h.01"/></svg>Новый вариант</button></div>
+<select id="omit" aria-label="График в задаче № 2"><option value="0">№ 2 · Случайный график</option><option value="1">№ 2 · Полярный график</option><option value="2">№ 2 · Эллипс</option></select><div id="list"></div><div id="thermo"><div class="layout"><section class="chart"><div class="row"><h2 id="thermotitle">p–V диаграмма</h2><select id="mode" aria-label="Тип цикла"><option value="-1">Случайный цикл</option></select></div><figure id="plot"></figure></section>
+<section><h2>Исходные данные</h2><div id="given"></div><p>Одноатомный газ · ν = 2 моль</p><p class="small">R = 8,31 Дж/(моль·К) · γ = 5/3</p><hr><div class="row"><h2>Процессы</h2><span class="tag" id="dir"></span></div><div id="lines"></div></section></div>
+<section class="questions"><h2>Вопросы</h2><div id="qs"></div></section></div><section id="guide"><h2>Как решать</h2><div id="methods"></div></section><details id="answers"><summary>Ответы для самопроверки</summary><div id="keys"></div></details></div><div id="prototypePanel" hidden>
+<div class="row catalogue-header">
+<div><h1>Банк новых задач</h1><p>12 прототипов по шести темам. У каждой задачи есть свой код Mathematica.</p></div>
+<button type="button" class="primary" id="downloadBank">Скачать банк .zip</button>
+</div>
+<details class="prototype-input">
+<summary>Подобрать задачи по своему прототипу</summary>
+<label for="prototypeInput">Код или условие задачи</label>
+<textarea id="prototypeInput" maxlength="500000" spellcheck="false" placeholder="Например, код Module[…] с текстом условия"></textarea>
+<div class="prototype-controls">
+<label for="prototypeTopic">Тема<select id="prototypeTopic"></select></label>
+<button type="button" class="primary" id="prototypeGenerate">Предложить задачи</button>
+<button type="button" id="prototypeExample">Попробовать пример</button>
+</div>
+<p id="prototypeStatus" role="status"></p>
+</details>
+<div id="prototypeCards" hidden></div>
+<div class="catalogue-filter"><label for="catalogueTopic">Тема в банке</label><select id="catalogueTopic"></select></div>
+<div id="catalogueCards"></div>
+</div></main>
+<dialog id="modal"><div class="row"><h2>Wolfram Mathematica</h2><button class="close" onclick="modal.close()" aria-label="Закрыть">×</button></div><p>Вставьте код в новую ячейку и нажмите Shift + Enter. Получившийся лист с заданием можно распечатать.</p><label><input id="withKeys" type="checkbox"> <span id="keysLabel">Добавить ответы с новой страницы</span></label><label id="stepsOption"><input id="withSteps" type="checkbox"> Добавить краткий ход решения</label><textarea id="wl" spellcheck="false" readonly></textarea><div class="row"><button id="save">Скачать .wl</button><button class="primary" id="copy">Копировать</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), types=['Изобара','Изотерма','Адиабата','Изохора'],colors=['#2563eb','#00877d','#dc661b','#8051d0'],pairs=[[0,3],[1,3],[2,3],[1,2],[0,2],[0,1]],powers=[0,1,5/3];
+pairs.forEach(([a,b],i)=>$('mode').add(new Option([['Изобары и изохоры','Изотермы и изохоры','Адиабаты и изохоры','Цикл Карно','Изобары и адиабаты','Изобары и изотермы'][i]],i)))
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),fmt=(n,d=4)=>String(+n.toFixed(d)).replace('.',',');
+let num,previous;
+// В координатах ln V, ln p каждый из процессов прямолинеен.
+function generate(mode){
+let k=mode;if(k<0)do{k=rand(0,5)}while(k===previous);previous=k
+let [a,b]=pairs[k],p=rand(9,13)/10,v=rand(30,35)/10000,w=v+rand(9,16)/10000,u=b===3?v:v+rand(7,12)/10000,
+q=b===3?p-rand(8,a?23:15)/100:p*(v/u)**powers[b],
+t=(v/w)**powers[a],pts=[[v,p],[w,p*t],[w*u/v,q*t],[u,q]],rev=!!rand(0,1)
+let data=[['p','₁',p,'МПа'],['V','₁',v,'м³'],['V','₂',w,'м³'],b===3?['p','₃',q*t,'МПа']:['V','₄',u,'м³']]
+if(b===3&&a)data[3]=['p','₄',q,'МПа']
+let edges=(rev?[0,3,2,1]:[0,1,2,3]).map(i=>{
+let j=(i+(rev?3:1))%4,h=(rev?j:i)%2?b:a,[x,y]=pts[i],[X,Y]=pts[j]
+return {h,label:(i+1)+' → '+(j+1),path:Array.from({length:101},(_,l)=>{let z=x+(X-x)*l/100;return [z,h===3?y+(Y-y)*l/100:y*(x/z)**powers[h]]})}})
+let e=edges[rand(0,3)],asks=['изменение внутренней энергии газа','количество теплоты Q с учётом знака','изменение энтропии газа','работу газа'].filter((_,i)=>!(e.h===1&&i===0||e.h===2&&(i===1||i===2)||e.h===3&&i===3))
+let questions=['Найдите '+asks[rand(0,asks.length-1)]+' в процессе '+e.label+'.',(rev?['Определите работу внешних сил над газом за цикл.','Сколько теплоты газ получает за обратный цикл?','Сколько теплоты газ отдаёт за обратный цикл?']:['Определите работу газа за цикл.','Сколько теплоты газ получает за прямой цикл?','Найдите КПД тепловой машины.'])[rand(0,2)]]
+return {pts,data,edges,questions,rev}}
+
+function draw({pts,data,edges,questions,rev}){
+const title='Вариант № '+num,dir=rev?'Обратный цикл':'Прямой цикл'
+$('title').textContent=title;$('dir').textContent=dir
+$('given').innerHTML=data.map(([n,s,x,u])=>'<div><i>'+n+'</i>'+s+' = '+fmt(x)+' '+u+'</div>').join('')
+$('lines').innerHTML=edges.map(e=>'<div class="line"><span style="background:'+colors[e.h]+'"></span><b>'+e.label+'</b>'+types[e.h]+'</div>').join('')
+$('qs').innerHTML=questions.map((q,i)=>'<div class="q"><b>'+(i+1)+'</b>'+q+'</div>').join('')
+// Одинаковая шкала в браузере и Mathematica
+let xmin=pts[0][0],xmax=pts[2][0],ymin=pts[2][1],ymax=pts[0][1]
+function step(z){let m=10**Math.floor(Math.log10(z));return [1,1.5,2,2.5,3,4,5,6,8,10].find(i=>i*m>=z)*m}
+let dx=step((xmax-xmin)/5),dy=step((ymax-ymin)/5),x0=Math.floor(xmin/dx+.00001)*dx-dx,y0=Math.floor(ymin/dy+.00001)*dy-dy
+let nx=Math.ceil((xmax-x0)/dx-.00001)+1,ny=Math.ceil((ymax-y0)/dy-.00001)+1
+let xy=([x,y])=>[+(72+520*(x-x0)/dx/nx).toFixed(3),+(332-267*(y-y0)/dy/ny).toFixed(3)]
+let svg='',wl=[],pt=([x,y])=>'{'+x+','+(400-y).toFixed(3)+'}',path=(arr,c,width)=>{svg+='<polyline points="'+arr.join(' ')+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linejoin="round" fill="none"/>';wl.push('{AbsoluteThickness['+width*.65+'],Line[{'+arr.map(pt).join(',')+'}]}')},
+txt=(s,x,y,size=15,bold=false)=>{svg+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+(bold?'#17233a':'#50617a')+'" font-weight="'+(bold?700:400)+'" text-anchor="middle" dominant-baseline="central">'+s+'</text>';wl.push('Text[Style["'+s+'",'+Math.round(size*.72)+',Black'+(bold?',Bold':'')+'],'+pt([x,y])+']')},
+arrow=([x,y],[X,Y],c,r=10)=>{let l=Math.hypot(X-x,Y-y),a=(X-x)/l*r,b=(Y-y)/l*r,ps=[[X,Y],[X-a+b*.46,Y-b-a*.46],[X-a-b*.46,Y-b+a*.46]];svg+='<polygon points="'+ps.join(' ')+'" fill="'+c+'"/>';wl.push('Polygon[{'+ps.map(pt).join(',')+'}]')}
+wl.push('GrayLevel[0.88]')
+for(let i=0;i<=nx;i++){let x=72+i*520/nx;path([[x,65],[x,337]],'#dce4ef',1);txt(fmt(x0+i*dx,5),x,355,14)}
+for(let j=0;j<=ny;j++){let y=332-j*267/ny;path([[67,y],[592,y]],'#dce4ef',1);txt(fmt(y0+j*dy,4),41,y)}
+wl.push('Black')
+let ink='#35445c';path([[72,40],[72,332],[619,332]],ink,1.6);arrow([72,65],[72,36],ink);arrow([592,332],[623,332],ink)
+txt('p, МПа',73,16,16,true);txt('V, м³',592,384,16,true)
+svg+='<polygon points="'+edges.flatMap(e=>e.path.map(xy)).join(' ')+'" fill="#4579ef" opacity=".085"/>'
+edges.forEach(e=>{let arr=e.path.map(xy),c=colors[e.h];path(arr,c,3.7);arrow(arr[48],arr[54],c,16)})
+pts.forEach((v,i)=>{let [x,y]=xy(v);svg+='<circle cx="'+x+'" cy="'+y+'" r="5.6" fill="#17233a" stroke="white" stroke-width="1.6"/>';wl.push('Disk['+pt([x,y])+',5]');txt(i+1,x+[ -14,14,14,-14][i],y+[-16,-16,16,16][i],19,true)})
+$('plot').innerHTML='<svg role="img" aria-label="График давления от объёма. '+dir+'" viewBox="0 0 650 400">'+svg+'</svg>'
+let lines=[title+' · Термодинамика',dir+' · Одноатомный идеальный газ','ν = 2 моль     R = 8,31 Дж/(моль·К)     γ = 5/3',data.map(([n,s,x,u])=>n+s+' = '+fmt(x)+' '+u).join('     '),...edges.map(e=>e.label+'   '+types[e.h]),'graph',...questions.map((q,i)=>(i+1)+'. '+q)]
+$('wl').value='(* Лист задания. Координаты в области рисунка заданы в точках. *)\nColumn[{\n'+lines.map((l,i)=>l==='graph'?'Graphics[{\n'+wl.join(',\n')+'\n}, PlotRange -> {{0,650},{0,400}}, ImageSize -> 470, AspectRatio -> 400/650]':'Style["'+l+'", '+(i===0?'17, Bold':'11')+', FontFamily -> "Arial"]').join(',\n')+'\n}, Spacings -> 0.8]'
+}
+$('code').onclick=()=>openWolfram()
+$('copy').onclick=async()=>{let t=$('wl');try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();if(!document.execCommand('copy')){$('copy').textContent='Скопируйте выделенное';return}}$('copy').textContent='Скопировано'}
+$('save').onclick=()=>{
+  const filename=prototypeState.active?(prototypeState.selected?.filename||'NewTasks.wl'):'Physics-'+kr+'-'+num+'.wl';
+  downloadBlob(new Blob([$('wl').value],{type:'text/plain;charset=utf-8'}),filename);
+};
+const pi=Math.PI,{cos,sin,sqrt,atan,log}=Math,pick=a=>a[rand(0,a.length-1)],series=(n,f)=>Array.from({length:n+1},(_,i)=>f(i)),f=x=>fmt(x,3)
+function phase(j){j=(j%24+24)%24;if(!j)return '0';let d=[12,6,4,3,2,1].find(k=>!(j%k));return (j===d?'':j/d)+'π'+(d===12?'':'/'+12/d)}
+// Одна геометрия для SVG и Wolfram Graphics
+function canvas(W=500,H=240){
+let svg='',wl=[],ink='#243651',blue='#235ae4',orange='#c44813'
+const r=x=>+x.toFixed(2),pt=([x,y])=>'{'+r(x)+','+r(H-y)+'}',color=c=>'RGBColor['+[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)+'/255').join(',')+']'
+function line(a,c=blue,w=2.6,dash=false){
+svg+='<polyline points="'+a.map(p=>p.map(r)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="6 4"':'')+'/>'
+wl.push('{'+color(c)+',AbsoluteThickness['+Math.max(.5,w*.55)+'],'+(dash?'Dashed,':'')+'Line[{'+a.map(pt).join(',')+'}]}')}
+function label(x,y,t,c=ink,s=14){svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+s+'" fill="'+c+'">'+t+'</text>';wl.push('{'+color(c)+',Text[Style["'+t+'",'+Math.round(s*.69)+'],'+pt([x,y])+']}')}
+function dot(x,y,c=ink,b=4){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+b+'" fill="'+c+'"/>';wl.push('{'+color(c)+',Disk['+pt([x,y])+','+b+']}')}
+function grid(x0,x1,y0,y1,dx,dy,xname,yname,equal=false){
+let X=420/(x1-x0),Y=(H-56)/(y1-y0);if(equal)X=Y=Math.min(X,Y)
+let map=(x,y)=>[W/2+(x-(x0+x1)/2)*X,H/2+((y1+y0)/2-y)*Y]
+for(let i=x0;i<=x1+1e-8;i+=dx){let p=map(i,y0);line([p,map(i,y1)],i?'#d9e2ef':ink,i?1:1.5);label(p[0],p[1]+16,f(i))}
+for(let j=y0;j<=y1+1e-8;j+=dy){let p=map(x0,j);line([p,map(x1,j)],j?'#d9e2ef':ink,j?1:1.5);label(p[0]-19,p[1],f(j))}
+label(map(x0,y1)[0],12,yname);label(map(x1,y1)[0],12,xname)
+return map}
+function finish(){return {svg:'<svg viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>',wl:'Graphics[{'+wl.join(',\n')+'},PlotRange->{{0,'+W+'},{0,'+H+'}},ImageSize->'+Math.round(W*.65)+',AspectRatio->'+H+'/'+W+']'}}
+return {line,label,dot,grid,finish,ink,blue,orange}}
+function primitive(){
+let a=rand(1,4),b=rand(2,5),c=rand(2,4),[g,G]=pick([['sin x','(−cos x)'],['cos x','sin x'],['eˣ','eˣ']])
+return ['Первообразная','Найдите первообразную функции f(x) = '+3*a+'x² + '+2*b+'x + '+c+'·'+g+'.','F(x) = '+a+'x³ + '+b+'x² '+(g==='sin x'?'− '+c+'·cos x':'+ '+c+'·'+G)+' + C']}
+function partial(){
+  const a=rand(2,5), b=rand(2,5), c=rand(2,4), k=rand(2,4)
+  // Три вложенные функции зависят от одного общего аргумента u.
+  const [u,ux,uy]=pick([
+    [a+'x² + '+b+'xy − y²',2*a+'x + '+b+'y',b+'x − 2y'],
+    ['x²y − '+a+'xy² + '+b+'x','2xy − '+a+'y² + '+b,'x² − '+2*a+'xy'],
+    [a+'xy + sin('+b+'x − y)',a+'y + '+b+'·cos('+b+'x − y)',a+'x − cos('+b+'x − y)']
+  ])
+  const [v,w,f,fw,wv,vu]=pick([
+    ['sin(u)','ln('+c+' + v²)','cos('+k+'w)','−'+k+'·sin('+k+'w)','2v/('+c+' + v²)','cos(u)'],
+    ['arctg(u)','√('+c+' + v²)','exp('+k+'w)',k+'·exp('+k+'w)','v/√('+c+' + v²)','1/(1 + u²)'],
+    ['cos(u)','exp('+k+'v)','arctg(w)','1/(1 + w²)',k+'·exp('+k+'v)','−sin(u)'],
+    ['ln('+c+' + u²)','sin('+k+'v)','√(1 + w²)','w/√(1 + w²)',k+'·cos('+k+'v)','2u/('+c+' + u²)']
+  ])
+  const inner=v.includes('u²')?v.replace('u','('+u+')'):v.replace('u',u)
+  const middle=w.replace('v',inner).replace(k+inner,k+'·'+inner)
+  const expr=f.replace('w',middle).replace(k+middle,k+'·'+middle)
+  const defs=['u = '+u,'v = '+v,'w = '+w,'f = '+f].join('\n')
+  const common=[fw,wv,vu].map(t=>t.startsWith('−')?'('+t+')':t).join(' · ')
+  const chain=z=>'∂f/∂'+z+' = ∂f/∂w · ∂w/∂v · ∂v/∂u · ∂u/∂'+z
+  const result=(z,d)=>'∂f/∂'+z+' = '+common+' · ('+d+')'
+  const solution=[
+    '1. Вводим три замены изнутри наружу.\n'+defs,
+    '2. Идём от f к u. Эти множители совпадают для x и y.\n∂f/∂w = '+fw+'\n∂w/∂v = '+wv+'\n∂v/∂u = '+vu,
+    '3. По x считаем y постоянной.\n∂u/∂x = '+ux+'\n'+chain('x')+'\n'+result('x',ux),
+    '4. По y считаем x постоянной. Меняется только последний множитель.\n∂u/∂y = '+uy+'\n'+chain('y')+'\n'+result('y',uy)
+  ].join('\n\n')
+  return ['Частные производные','Найдите ∂f/∂x и ∂f/∂y для f(x,y) = '+expr+'.',
+    defs+'\n'+result('x',ux)+'\n'+result('y',uy),null,null,solution]
+}
+// В печати и на экране показываем дроби. Для Wolfram сохраняем текст.
+function fractions(s){
+  return s.replace(/∂([fwvu])\/∂([wvuxy])/g,(_,p,q)=>
+    '<span class="df" aria-label="∂'+p+'/∂'+q+'"><span>∂'+p+'</span><span>∂'+q+'</span></span>')
+}
+
+function polar(){
+let m=rand(1,5),j=pick([[0,1,2,3],[0,2],[0,3],[2],[1]][m-1]),{line,label,finish}=canvas(350,310),p=(u,r)=>[175+r*cos(u),155-r*sin(u)]
+for(let i=1;i<=4;i++)line(series(120,k=>p(k*pi/60,30*i)),'#c7d4e5',1)
+for(let i=0;i<24;i++){let u=i*pi/12;line([p(u,0),p(u,120)],'#c7d4e5',1);label(...p(u,141),phase(i),'#384c69',12)}
+line(series(720,i=>p(i*pi/360,120*Math.abs(sin(m*i*pi/360+j*pi/12)))))
+return ['Полярный график','По графику r = |sin(mφ + φ₀)| определите целое m > 0 и фазу 0 ≤ φ₀ ≤ π/4. Внешняя окружность соответствует r = 1.','m = '+m+', φ₀ = '+phase(j),finish()]}
+function ellipse(){
+let a=rand(-3,3),b=rand(-3,3),j=pick([3,4,6,8,9]),{grid,line,finish}=canvas(500,272),map=grid(a-1.5,a+1.5,b-1.5,b+1.5,.5,.5,'X','Y',true)
+line(series(180,i=>map(a+cos(i*pi/90),b+cos(i*pi/90+j*pi/12))))
+return ['Эллипс','X(t) = a + cos t, Y(t) = b + cos(t + c). По графику найдите a, b и c, если 0 < c < π.','a = '+a+', b = '+b+', c = '+phase(j),finish()]}
+function velocity(){
+let a=rand(1,3),b=rand(1,3),s=pick([1,-1]),v=[0,a,a,0,-b,0].map(x=>s*x),{line,dot,grid,finish}=canvas(),map=grid(0,10,-3,3,1,1,'t, с','v, м/с'),arr=v.map((z,i)=>map(i*2,z));line(arr);arr.forEach(p=>dot(...p))
+let x=0,S=0,ans=[],graphs=['x, м','S, м','a, м/с²'].map(name=>{let c=canvas();return {c,name,paths:[]}})
+for(let i=0;i<5;i++){
+let acc=(v[i+1]-v[i])/2,dx=v[i]+v[i+1]
+let points=series(30,k=>{let t=k/15,d=v[i]*t+acc*t*t/2;return [2*i+t,x+d,S+Math.abs(d),acc]})
+graphs.forEach((g,j)=>g.paths.push(points.map(p=>[p[0],p[j+1]])))
+x+=dx;S+=Math.abs(dx);ans.push(f(acc))}
+let pics=graphs.map(({c,name,paths},j)=>{let ys=paths.flat().map(p=>p[1]),step=j===2?.5:Math.ceil((Math.max(...ys)-Math.min(...ys))/6),map=c.grid(0,10,Math.floor(Math.min(...ys)/step)*step,Math.ceil(Math.max(...ys)/step)*step,1,step,'t, с',name)
+paths.forEach(p=>c.line(p.map(z=>map(...z))));return c.finish()})
+return ['Прямолинейное движение','При x(0) = 0 постройте по графику скорости графики координаты x(t), пути S(t) и ускорения a(t).','x(10) = '+x+' м, S(10) = '+S+' м.\na по интервалам 2 с (м/с²) — '+ans.join(' | ')+'. В точках излома v(t) ускорение не определено.',finish(),pics]}
+function waves(delta=false){
+let T=pick([2,4,8]),j=pick([3,6,9,12,15,18,21]),k=pick([3,6,9,12,15,18,21]),B=rand(1,2),A=rand(3,4),w=2*pi/T,{line,grid,finish,blue,orange}=canvas(500,265),map=grid(0,2*T,-4,4,T/4,1,'t, с','x, м')
+if(delta){j=pick([2,3,4,6,8,9]);k=(j+pick([3,4,6,8,9,12,15,16,18,20,21]))%24}
+let ans=[A,B].map((amp,i)=>{let h=i?k:j,offset=h+(!i&&!delta?6:0)
+line(series(288,n=>map(n*T/144,amp*sin(pi*n/72+offset*pi/12))),i?orange:blue,2.4,i===1)
+let tv=((30-offset)%12)*T/24,ta=((36-offset)%12)*T/24
+return (i?'x₂':'x₁')+' — A = '+amp+' м, φ = '+phase(h)+', f = '+f(1/T)+' Гц, vmax = '+f(w*amp)+' м/с, amax = '+f(w*w*amp)+' м/с², tᵥ = '+f(tv)+' с, tₐ = '+f(ta)+' с.'})
+return [delta?'Разность фаз':'Гармонические колебания','Сплошная линия — x₁, пунктир — x₂. '+(delta?'Обе функции заданы синусом. Найдите Δφ = φ₂ − φ₁ по модулю 2π в интервале (0, 2π].':'x₁ = A₁ cos(ωt + φ₁), x₂ = A₂ sin(ωt + φ₂). Для каждой кривой найдите A, φ ∈ [0, 2π), f, максимумы модулей скорости и ускорения, первые t ≥ 0, когда v = 0 и a = 0 соответственно.'),delta?'Δφ = '+phase(k-j):ans.join('\n'),finish()]}
+
+function hinge(tri){
+let [a,L,h]=pick([[4,12,4],[4,11,4],[3,10,4],[3,9,3],[4,12,5],[5,14,5],[4,10,3]]),m=rand(1,4),beta=pick([30,45,60]),u=beta*pi/180,alpha=atan(h/L),g=9.8,
+R=tri?a/sqrt(3):a/sqrt(2),y=tri?a*sqrt(3)/6:a/2,theta=tri?pi/3:pi/2,
+center=tri&&!!rand(0,1),arm=center?R*sin(u+pi/6):tri?a*cos(u-pi/6):a*cos(u),
+F=m*g*a/2/arm,Af=m*g*(R-y),At=m*g*(y-R*sin(theta/2-alpha))
+// Единый масштаб. Шарнир лежит на прямой от (0,0) до (L,h).
+let scale=450/L,side=a*scale,H=h*scale,ox=30+450*.57,oy=85+side*(tri?sqrt(3)/2:1),bottom=oy+.57*H,
+{line,label,dot,finish,ink,orange}=canvas(520,Math.ceil(bottom+35)),O=[ox,oy],left=[ox-side,oy],top=[ox-(tri?side/2:0),85],C=[ox-side/2,oy-scale*y],P=center?C:top,end=[P[0]+(center?90:68)*cos(u),P[1]-(center?90:68)*sin(u)]
+line([[30,bottom],[480,bottom-H],[480,bottom],[30,bottom]],ink,1.7)
+let shape=[O,left,...(tri?[]:[[ox-side,85]]),top]
+line([...shape,O],ink,2.1);shape.forEach(p=>dot(...p));dot(...C,ink);dot(...O,'#64748b',5)
+label(ox+5,oy+16,'O');label(ox-side/2,oy-11,'1');label(center?ox-side*.095+13:(top[0]+ox)/2+13,center?oy-.19*(oy-85):(top[1]+oy)/2,'2')
+label(121,bottom-H*91/450-12,'3');label(392,bottom-H*362/450-12,'4')
+label(255,bottom+17,'L');label(497,bottom-H/2,'h');label(ox-side*(tri?.75:1)-13,(oy+85)/2,'a')
+if(!tri)label(ox-side/2,71,'a')
+label(C[0]-13,C[1],'C');if(!center)label(P[0]-12,P[1]-13,'B')
+line([P,[P[0]+80,P[1]]],ink,1,true)
+line(series(20,i=>[P[0]+(center?18:26)*cos(i*u/20),P[1]-(center?18:26)*sin(i*u/20)]),orange,1.3)
+line([P,end],orange);for(let z of [-.4,.4])line([end,[end[0]-11*cos(u+z),end[1]+11*sin(u+z)]],orange)
+label(end[0]+14,end[1],'F',orange);label(P[0]+(center?29:41)*cos(u/2),P[1]-(center?29:41)*sin(u/2),'β',orange)
+let how='1. Наклон плоскости α = arctg(h/L) ≈ '+f(alpha*180/pi)+'°. Бери полную высоту h и всё основание L.\n2. Относительно O плечо тяжести равно a/2. Расстояние OC = R = '+(tri?'a/√3':'a/√2')+', начальная высота C над O равна y₀ = '+(tri?'a√3/6':'a/2')+'.\n3. Плечо силы F равно d = '+(center?'R·sin(β + 30°)':tri?'a·cos(β − 30°)':'a·cos β')+' ≈ '+f(arm)+' м. Из Fd = mga/2 найди F.\n4. При повороте по часовой стрелке до совмещения 2 и 4 центр масс проходит над O. На подъём нужно Aмин = mg(R − y₀).\n5. Для поворота 1 к 3 начни заново. Конечная высота y₁ = R·sin('+(tri?'30':'45')+'° − α). Работа тяжести Aтяж = mg(y₀ − y₁).'
+return [tri?'Треугольник на шарнире':'Квадрат на шарнире',(tri?'Однородная равносторонняя треугольная пластина':'Однородная квадратная пластина')+' со стороной a = '+a+' м и массой '+m+' кг закреплена в O. Основание наклонной плоскости L = '+L+' м, полная высота h = '+h+' м. β = '+beta+'°, g = 9,8 м/с². Найдите силу F в '+(center?'центре масс C':'вершине B')+' для равновесия, минимальную работу для переворота до совмещения 2 и 4 и работу тяжести при отдельном повороте из исходного положения до совмещения 1 и 3. Потерь нет.',
+'F = '+f(F)+' Н, Aмин = '+f(Af)+' Дж, Aтяж = '+f(At)+' Дж.',finish(),null,how]}
+
+function wire(type){
+let a=rand(2,4),b=rand(2,4),p=pick([[[0,0],[0,b],[a,b],[a,1],[5,1]],[[0,b],[a,b],[a,0],[5,0],[5,4]],[[0,0],[a,0],[a,b],[5,b],[5,5]]])
+if(type===3)p=[[0,0],[a,b],[5,0],[5,5],[1,5]]
+if(rand(0,1))p=p.map(([x,y])=>[5-x,y])
+let {line,label,dot,grid,finish,ink,orange}=canvas(460,300),map=grid(0,5,0,5,1,1,'x, м','y, м',true),O=pick(p),axis=rand(0,1),val=rand(1,4)
+let mass=0,X=0,Y=0,I=0
+for(let i=1;i<p.length;i++){
+let [x,y]=p[i-1],[u,v]=p[i],l=Math.hypot(u-x,v-y),cx=(x+u)/2,cy=(y+v)/2
+mass+=l;X+=cx*l;Y+=cy*l
+I+=l*(type===0?l*l/12+(cx-O[0])**2+(cy-O[1])**2:axis?(cy-val)**2+(v-y)**2/12:(cx-val)**2+(u-x)**2/12)}
+line(p.map(z=>map(...z)),undefined,5);p.forEach(z=>dot(...map(...z)))
+if(!type){dot(...map(...O),orange,8);dot(...map(...O),'#ffffff',4)}
+if(type===1)line([0,5].map(t=>axis?map(t,val):map(val,t)),orange,2.4,true)
+return [type<2?'Момент инерции':'Центр масс','Однородная проволока с линейной плотностью 1 кг/м образует ломаную. '+(type>1?'Найдите координаты её центра масс.':'Найдите момент инерции относительно оси, '+(type?'показанной пунктиром ('+(axis?'y':'x')+' = '+val+' м).':'перпендикулярной рисунку в отмеченной окружностью точке ('+O.join(' | ')+') м.')),type<2?'I = '+f(I)+' кг·м²':'xс = '+f(X/mass)+' м, yс = '+f(Y/mass)+' м.',finish()]}
+function thermoKey({edges,questions,rev}){
+let W=0,plus=0,minus=0,first
+for(let {h,label,path} of edges){
+let [v,p]=path[0],[V,P]=path[100],dU=1.5e6*(P*V-p*v),A=[1e6*p*(V-v),1e6*p*v*log(V/v),-dU,0][h],Q=A+dU,S=16.62*(1.5*log(P*V/(p*v))+log(V/v))
+W+=A;plus+=Math.max(Q,0);minus+=Math.max(-Q,0)
+if(questions[0].includes(label))first=questions[0].includes('энергии')?'ΔU = '+f(dU)+' Дж':questions[0].includes('энтропии')?'ΔS = '+f(S)+' Дж/К':questions[0].includes('теплоты')?'Q = '+f(Q)+' Дж':'A = '+f(A)+' Дж'}
+let q=questions[1]
+return '1) '+first+'\n2) '+(q.includes('КПД')?'η = '+f(W/plus*100)+' %':q.includes('получает')?'Qпол = '+f(plus)+' Дж':q.includes('отдаёт')?'|Qотд| = '+f(minus)+' Дж':(rev?'Aвнеш':'Aцикла')+' = '+f(Math.abs(W))+' Дж')}
+
+const pool1=[primitive,polar,ellipse,partial,velocity,()=>waves()],pool2=[()=>waves(),()=>hinge(true),()=>hinge(false),()=>wire(0),()=>wire(1),()=>wire(2),()=>wire(3),()=>waves(true)]
+let kr=3,tasks=[],cycle,thermoWL,selected=[],bank={}
+function randomSet(){
+if(kr===1){return [0,+$('omit').value||rand(1,2),3,4,5]}
+if(kr===3)return []
+// В КР2 для каждого номера выбираем одну задачу из своей группы.
+const oscillations = [0, 7];
+const hingedPlates = [1, 2];
+const wireMechanics = [3, 4, 5, 6];
+return [oscillations, hingedPlates, wireMechanics].map(pick);
+}
+function init(){
+num=rand(100,999);selected=randomSet();tasks=selected.map(i=>(kr===1?pool1:pool2)[i]());cycle=kr===1?null:generate(+$('mode').value);render()}
+function guide([name,body,ans,pic,pics,custom]){
+if(custom)return custom
+switch(name){
+case 'Первообразная':return 'Интегрируй каждое слагаемое отдельно. Для xⁿ увеличь степень на 1 и раздели на новую степень.\n'+(body.includes('sin')?'Для sin x возьми −cos x.':body.includes('cos')?'Для cos x возьми sin x.':'Первообразная eˣ равна eˣ.')+' Сохрани коэффициенты и добавь одну константу C.'
+case 'Полярный график':return 'Посчитай лепестки за полный оборот. Их число равно 2m.\nНа луче φ = 0 считай r₀. Так как 0 ≤ φ₀ ≤ π/4, фаза равна arcsin(r₀). Для точного ответа найди первый максимум при φ ≥ 0 и вычисли φ₀ = π/2 − mφмакс.'
+case 'Эллипс':return 'Найди центр по крайним точкам. a = (Xмакс + Xмин)/2, b = (Yмакс + Yмин)/2.\nВ крайней правой точке t = 0, поэтому Y = b + cos c. Отсюда c = arccos(Y − b).'
+case 'Прямолинейное движение':return 'Разбей график на интервалы по 2 с. На каждом a = (vкон − vнач)/2.\nОт начала участка отсчитай время τ. Перемещение Δx = vнач·τ + aτ²/2. К предыдущей координате прибавь Δx, к пути прибавь |Δx|. При смене знака скорости раздели участок в нуле.\nГрафик x изгибается по знаку a, график S никогда не убывает. На участках постоянной скорости оба графика прямые.'
+case 'Гармонические колебания':return '1. Считай A по вершине и T по расстоянию между соседними максимумами. f = 1/T, ω = 2π/T.\n2. Найди время максимума tₘ. Для косинуса φ₁ = −ωtₘ, для синуса φ₂ = π/2 − ωtₘ. Приведи углы к [0, 2π).\n3. vmax = ωA, amax = ω²A. Первое v = 0 ищи на вершине или во впадине, первое a = 0 при x = 0. Проверь и t = 0.'
+case 'Разность фаз':return 'Выбери по одному максимуму каждой кривой и считай времена t₁ и t₂. Измерь период T.\nΔφ = 2π(t₁ − t₂)/T. Прибавь или вычти целое число оборотов, чтобы получить угол в (0, 2π].'
+case 'Центр масс':return 'Для каждого отрезка найди длину ℓ = √(Δx² + Δy²) и координаты середины (xᵢ, yᵢ).\nУмножь координаты середин на длины. xс = Σ(ℓᵢxᵢ)/Σℓᵢ, yс = Σ(ℓᵢyᵢ)/Σℓᵢ. У диагонали бери настоящую длину.'
+case 'Момент инерции':return 'Раздели ломаную на стержни. Масса каждого m = λℓ, где λ = 1 кг/м. Найди расстояние d от середины стержня до оси.\n'+(body.includes('пунктир')?'Для оси в плоскости возьми длину проекции поперёк оси b = '+(body.includes('y =')?'|Δy|':'|Δx|')+'. Тогда Iᵢ = mb²/12 + md². Для параллельного оси стержня b = 0.':'Ось перпендикулярна рисунку. Используй теорему Штейнера Iᵢ = mℓ²/12 + md².')+'\nСложи моменты всех стержней.'
+}}
+function thermoGuide({edges,questions,rev}){
+let a=edges.find(e=>e.label==='1 → 2'||e.label==='2 → 1').h,b=edges.find(e=>e.label==='1 → 4'||e.label==='4 → 1').h
+let pow=['0','1','5/3'],p2=['p₂ = p₁','p₂ = p₁V₁/V₂','p₂ = p₁(V₁/V₂)^(5/3)'][a],
+states=b===3?'V₃ = V₂, V₄ = V₁. '+p2+'. '+(a?'p₃ = p₄(V₁/V₂)^('+pow[a]+').':'p₄ = p₃.'):p2+', p₄ = p₁(V₁/V₄)^('+pow[b]+'). Для противоположных участков с одинаковыми показателями V₃ = V₂V₄/V₁, p₃ = p₂p₄/p₁.'
+let rules=['изобара, A = pᵢ(Vⱼ − Vᵢ)','изотерма, A = pᵢVᵢ·ln(Vⱼ/Vᵢ), ΔU = 0','адиабата, A = −ΔU, Q = 0','изохора, A = 0']
+let q=questions[1],target=edges.find(e=>questions[0].includes(e.label)),last=q.includes('КПД')?'Сложи работы и отдельно все положительные Q. КПД η = ΣA / ΣQполож · 100 %.':q.includes('получает')?'Сложи только положительные Q. Это теплота, которую газ получил.':q.includes('отдаёт')?'Сложи отрицательные Q и возьми модуль суммы.':rev?'Работа внешних сил за цикл равна −ΣA газа.':'Сложи работы газа на четырёх участках с их знаками.'
+return ['1. Переведи давление из МПа в Па (умножь на 10⁶). Объёмы уже в м³. '+states,
+'2. Иди по стрелкам от i к j. Для одноатомного газа ΔU = 3/2 · (pⱼVⱼ − pᵢVᵢ). Теплота Q = ΔU + A, где A — работа газа.',
+...edges.map(e=>e.label+' — '+rules[e.h]+'.'),
+'3. Для первого вопроса возьми участок '+target.label+'. '+(questions[0].includes('энтропии')?'T = pV/(νR). Подставь температуры в ΔS = νR·[3/2·ln(Tⱼ/Tᵢ) + ln(Vⱼ/Vᵢ)].':questions[0].includes('энергии')?'Вычисли ΔU по разности произведений pV.':questions[0].includes('теплоты')?'Сложи ΔU и A с их знаками.':'Подставь данные в формулу работы этого участка.'),
+'4. '+last].join('\n')}
+function allGuides(){let list=tasks.map((t,i)=>[(i+1)+'. '+t[0],guide(t)]);if(cycle)list.push([(kr===2?'4. ':'')+'Термодинамика',thermoGuide(cycle)]);return list}
+function showSteps(){
+$('methods').innerHTML=allGuides().map(([name,s])=>'<details class="method"><summary>'+name+'</summary><p>'+fractions(s)+'</p></details>').join('')
+}
+
+
+function render(){
+showSteps();$('withSteps').checked=false;$('answers').open=false;$('withKeys').checked=false
+$('thermo').hidden=!cycle;$('omit').hidden=kr!==1
+$('subtitle').textContent=['','5 задач · Графики, функции и движение','3 задачи по механике и 1 по термодинамике','Идеальный газ · Два вопроса'][kr]
+$('list').innerHTML=tasks.map(([name,body,ans,pic],i)=>'<section class="task"><div><h2><b>'+(i+1)+'</b>'+name+'</h2><p>'+fractions(body)+'</p></div>'+(pic?pic.svg:'')+'</section>').join('')
+if(cycle){draw(cycle);thermoWL=$('wl').value;$('thermotitle').textContent=kr===2?'4. Термодинамика':'p–V диаграмма'}
+$('title').textContent=(kr===3?'Вариант':'КР'+kr+' · Вариант')+' № '+num
+$('keys').innerHTML=allKeys().map(([name,ans,pics])=>'<div class="key"><strong>'+name+'</strong><p>'+fractions(ans)+'</p>'+(pics||[]).map(g=>g.svg).join('')+'</div>').join('')
+document.querySelectorAll('.tabs button').forEach((el,i)=>el.setAttribute('aria-pressed',kr===i+1))
+exportWL()}
+function allKeys(){let keys=tasks.map(([n,,a,,pics],i)=>[(i+1)+'. '+n,a,pics]);if(cycle)keys.push([(kr===2?'4. ':'')+'Термодинамика',thermoKey(cycle)]);return keys}
+// Каждое задание формирует отдельную ячейку документа Mathematica.
+function exportWL(){
+if(prototypeState.active){exportPrototype();return;}
+let cells=[],style=(t,size=11)=>'Style["'+t+'",'+size+(size>11?',Bold':'')+',FontFamily->"Arial"]'
+function cell(parts,br=false){cells.push('Cell[BoxData[ToBoxes[Column[{'+parts.join(',\n')+'},Spacings->0.65]]],"Output",ShowCellLabel->False'+(br?',PageBreakAbove->True':'')+']')}
+function wrap(t){return t.split('\n').flatMap(s=>s.split(' ').reduce((a,w)=>{if((a.at(-1)+' '+w).length>69)a.push(w);else a[a.length-1]=(a.at(-1)+' '+w).trim();return a},[''])).map(l=>style(l))}
+let heading=$('title').textContent
+tasks.forEach(([n,b,,pic],i)=>{let br=i===(kr===1?3:2);cell([...(!i||br?[style(heading,15)]:[]),style((i+1)+'. '+n,13),...wrap(b),...(pic?[pic.wl]:[])],br)})
+if(cycle)cell([thermoWL.slice(thermoWL.indexOf('Column[')).replace('Вариант № '+num+' · Термодинамика',kr===2?'4. Термодинамика':heading+' · Термодинамика').replace('ImageSize -> 470','ImageSize -> 340')])
+if($('withSteps').checked)allGuides().forEach(([name,body],i)=>cell([...(i?[]:[style('Как решать · '+heading,15)]),style(name,13),...wrap(body)],!i))
+if($('withKeys').checked)allKeys().forEach(([name,a,pics],i)=>{cell([...(i?[]:[style('Ответы · '+heading,15)]),style(name,13),...wrap(a)],!i);if(pics)pics.forEach(p=>cell([p.wl]))})
+$('wl').value='(* Вариант для печати в Mathematica *)\nCreateDocument[{\n'+cells.join(',\n')+'\n},WindowTitle->"'+heading+'",PageHeaders->{{None,None,None},{None,None,None}},PageFooters->{{None,None,None},{None,None,None}}]'}
+function switchMode(k){showPrototype(false);bank[kr]={num,selected,tasks,cycle,mode:$('mode').value};kr=k
+if(bank[k]){let b=bank[k];num=b.num;tasks=b.tasks;selected=b.selected;cycle=b.cycle;$('mode').value=b.mode;render()}else init()}
+$('next').onclick=init
+$('omit').onchange=()=>{selected[1]=+$('omit').value||rand(1,2);tasks[1]=pool1[selected[1]]();num=rand(100,999);render()}
+$('mode').onchange=()=>{cycle=generate(+$('mode').value);num=rand(100,999);render()}
+$('withSteps').onchange=$('withKeys').onchange=exportWL
+// Read the prototype as plain text. The supplied Wolfram code is never evaluated.
+const prototypeTopics = [
+  {id:'inertia', name:'Момент инерции и центр масс', signatures:[/момент[а-я]*\s+инерц/iu,/центр[а-я]*\s+масс/iu,/moment\s+of\s+inertia|MomentOfInertia|Steiner|стерж[а-я]+|проволок/iu]},
+  {id:'hinge', name:'Моменты сил и равновесие', signatures:[/шарнир|плечо\s+силы|наклонн[а-я]+\s+плоскост|torque|hinge|поворот[а-я]*\s+(квадрат|треугольник)/iu]},
+  {id:'gas', name:'Термодинамика', signatures:[/термодинамик|адиабат|изохор|изобар|изотерм|одноатомн|теплов[а-я]+\s+машин|carnot|карно/iu,/\bp\d*\s*\*\s*v\d*\s*==\s*n\s*\*|ideal\s+gas/iu]},
+  {id:'waves', name:'Колебания и фазы', signatures:[/колебан|амплитуд|разност[а-я]*\s+фаз|oscillat|phase\s+(shift|difference)/iu,/(?:sin|cos)\s*\[[^\]\n]*?(?:\\\[Omega\]|\bomega\b|ω)/iu]},
+  {id:'motion', name:'Кинематика', signatures:[/кинематик|прямолинейн[а-я]+\s+движен|скорост[а-я]*\s+от\s+времени|\b[av]\[t_?\]\s*:?=/iu]},
+  {id:'partial', name:'Частные производные', signatures:[/частн[а-я]+\s+производн|partial\s+derivative|градиент|gradient|\bD\s*\[\s*(?:f|g)\[\s*x\s*,\s*y\s*\]/iu]}
+];
+const examplePrototype = 'Module[{m = 3, l = 4},\n  Column[{"Найдите момент инерции однородного стержня",\n    "относительно оси через его конец.", m*l^2/3}]\n]';
+const prototypeState = {active:false, cards:[], selected:null};
+const catalogue=[{"title": "Момент инерции рамки со снятой стороной", "question": "Квадратная рамка со стороной 3 м состоит из четырёх однородных стержней. Линейная плотность 2 кг/м. Ось проходит через центр исходной рамки перпендикулярно её плоскости. Один стержень сняли. Найдите момент инерции до и после снятия и долю уменьшения.", "method": "У каждой стороны момент относительно оси через середину равен ma²/12. От середины до общей оси a/2. По теореме Штейнера вклад стороны равен ma²/3. Сложи вклады оставшихся стержней.", "topic": "inertia", "filename": "01-frame-cut.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{side = 3, density = 2, \n    showAnswer = False},\n  Module[{mass, inertiaBefore, inertiaAfter, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    mass = density side;\n    inertiaBefore = 4 mass side^2/3;\n    inertiaAfter = 3 mass side^2/3;\n    Column[\n      Join[\n        {\n          Style[\"Момент инерции рамки со снятой стороной\", 17, Bold],\n          Pane[textLine[{\"Квадратная рамка со стороной \", side, \" м состоит из четырёх однородных стержней. Линейная плотность \", density, \" кг/м. Ось проходит через центр исходной рамки перпендикулярно её плоскости. Один стержень сняли. Найдите момент инерции до и после снятия и долю уменьшения.\"}], 430],\n    Graphics[{{Thick, Line[{{0,side},{0,0},{side,0},{side,side}}]}, {Gray, Dashed, Line[{{0,side},{side,side}}]}, {Red, PointSize[.022], Point[{side/2,side/2}], Text[\"O\",{side/2,side/2},{-1.6,0}]}}, PlotRangePadding->Scaled[.12], ImageSize->200]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"У каждой стороны момент относительно оси через середину равен ma²/12. От середины до общей оси a/2. По теореме Штейнера вклад стороны равен ma²/3. Сложи вклады оставшихся стержней.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"До снятия \", inertiaBefore, \" кг·м², после \", inertiaAfter, \" кг·м². Уменьшение на \", 100 (1 - inertiaAfter/inertiaBefore), \"%.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Диск с отверстием и балансировка", "question": "У однородного диска радиуса 4 см и массой 32 кг вырезали круглое отверстие радиуса 1 см. Центр отверстия справа от исходного центра на 2 см. Найдите смещение центра масс и момент инерции оставшейся детали относительно оси через исходный центр перпендикулярно диску.", "method": "Масса удалённого круга пропорциональна его площади. Вычти его первый момент массы для центра масс. Для момента инерции вычти момент малого диска, предварительно перенеся ось по Штейнеру.", "topic": "inertia", "filename": "02-drilled-disk.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{radius = 4, holeRadius = 1, offset = 2, originalMass = 32, \n    showAnswer = False},\n  Module[{missingMass, diskCenter, inertia, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    If[!(0 < holeRadius < offset && offset + holeRadius < radius), Return[\"Проверьте размеры отверстия.\"]];\n    missingMass = originalMass (holeRadius/radius)^2;\n    diskCenter = -missingMass offset/(originalMass-missingMass);\n    inertia = originalMass radius^2/2 - missingMass (holeRadius^2/2 + offset^2);\n    Column[\n      Join[\n        {\n          Style[\"Диск с отверстием и балансировка\", 17, Bold],\n          Pane[textLine[{\"У однородного диска радиуса \", radius, \" см и массой \", originalMass, \" кг вырезали круглое отверстие радиуса \", holeRadius, \" см. Центр отверстия справа от исходного центра на \", offset, \" см. Найдите смещение центра масс и момент инерции оставшейся детали относительно оси через исходный центр перпендикулярно диску.\"}], 430],\n    Graphics[{{LightBlue, Disk[{0,0},radius]}, {White, Disk[{offset,0},holeRadius]}, {Black, Circle[{0,0},radius], Circle[{offset,0},holeRadius], PointSize[.02], Point[{0,0}], Text[\"O\",{0,0},{1.6,1.4}]}}, PlotRangePadding->Scaled[.08], ImageSize->205]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Масса удалённого круга пропорциональна его площади. Вычти его первый момент массы для центра масс. Для момента инерции вычти момент малого диска, предварительно перенеся ось по Штейнеру.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"Смещение на \", -diskCenter, \" см влево. I = \", inertia, \" кг·см² = \", N[inertia/10000], \" кг·м².\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Ящик на грани опрокидывания", "question": "Однородный ящик шириной 2 м, высотой 3 м и массой 12 кг стоит на горизонтальном полу. К верхнему краю прикладывают силу горизонтально вправо. Определите силу начала опрокидывания и минимальный коэффициент трения, при котором ящик успеет опрокинуться до скольжения. g = 10 м/с².", "method": "Выбери нижнее правое ребро как ось. Уравняй моменты силы и тяжести. До начала движения горизонтальная реакция трения равна приложенной силе, а нормальная реакция равна mg.", "topic": "hinge", "filename": "03-tip-over.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{width = 2, height = 3, mass = 12, gravity = 10, \n    showAnswer = False},\n  Module[{criticalForce, criticalFriction, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    criticalForce = mass gravity width/(2 height);\n    criticalFriction = criticalForce/(mass gravity);\n    Column[\n      Join[\n        {\n          Style[\"Ящик на грани опрокидывания\", 17, Bold],\n          Pane[textLine[{\"Однородный ящик шириной \", width, \" м, высотой \", height, \" м и массой \", mass, \" кг стоит на горизонтальном полу. К верхнему краю прикладывают силу горизонтально вправо. Определите силу начала опрокидывания и минимальный коэффициент трения, при котором ящик успеет опрокинуться до скольжения. g = \", gravity, \" м/с².\"}], 430],\n    Graphics[{{LightBlue, Rectangle[{0,0},{width,height}]}, {Black, EdgeForm[Black], FaceForm[None], Rectangle[{0,0},{width,height}], Thick, Line[{{-width/2,0},{2 width,0}}], PointSize[.022], Point[{width/2,height/2}]}, {Red, Thick, Arrow[{{width,height},{1.75 width,height}}], Text[\"F\",{1.6 width,1.08 height}]}}, PlotRangePadding->Scaled[.12], ImageSize->190]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Выбери нижнее правое ребро как ось. Уравняй моменты силы и тяжести. До начала движения горизонтальная реакция трения равна приложенной силе, а нормальная реакция равна mg.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"Fкр = \", criticalForce, \" Н. μmin = \", criticalFriction, \". При равенстве пороги скольжения и опрокидывания совпадают.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Тележка на балке с двумя опорами", "question": "Однородная балка длиной 8 м и массой 20 кг опирается на стойки по концам. Тележка массой 40 кг движется слева направо. Правая стойка допускает нагрузку 350 Н. На каком расстоянии от левой стойки будет достигнут этот предел? Найдите реакцию левой стойки в тот момент. g = 10 м/с².", "method": "Запиши моменты относительно левой стойки. Вес балки действует в середине, вес тележки в неизвестной точке x. Затем используй равновесие по вертикали.", "topic": "hinge", "filename": "04-moving-load.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{length = 8, bridgeMass = 20, cartMass = 40, reactionLimit = 350, gravity = 10, \n    showAnswer = False},\n  Module[{position, leftReaction, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    If[!(bridgeMass gravity/2 < reactionLimit < (bridgeMass/2+cartMass) gravity), Return[\"Задайте предел между крайними значениями правой реакции.\"]];\n    position = length (reactionLimit/gravity - bridgeMass/2)/cartMass;\n    leftReaction = (bridgeMass + cartMass) gravity - reactionLimit;\n    Column[\n      Join[\n        {\n          Style[\"Тележка на балке с двумя опорами\", 17, Bold],\n          Pane[textLine[{\"Однородная балка длиной \", length, \" м и массой \", bridgeMass, \" кг опирается на стойки по концам. Тележка массой \", cartMass, \" кг движется слева направо. Правая стойка допускает нагрузку \", reactionLimit, \" Н. На каком расстоянии от левой стойки будет достигнут этот предел? Найдите реакцию левой стойки в тот момент. g = \", gravity, \" м/с².\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Запиши моменты относительно левой стойки. Вес балки действует в середине, вес тележки в неизвестной точке x. Затем используй равновесие по вертикали.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"x = \", position, \" м, левая реакция \", leftReaction, \" Н.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Нагрев газа под поршнем с пружиной", "question": "Одноатомный идеальный газ медленно расширяется под поршнем с пружиной. Давление линейно растёт от 100 до 160 кПа, объём — от 2 до 4 л. Найдите работу газа, изменение внутренней энергии и полученную теплоту.", "method": "Интеграл p по V равен площади трапеции. Для одноатомного газа ΔU = 3(p₂V₂ − p₁V₁)/2. В этих единицах кПа·л = Дж. Сложи ΔU и работу.", "topic": "gas", "filename": "05-piston-spring.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{pStart = 100, pEnd = 160, vStart = 2, vEnd = 4, \n    showAnswer = False},\n  Module[{work, deltaU, heat, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    work = (pStart+pEnd) (vEnd-vStart)/2;\n    deltaU = 3 (pEnd vEnd-pStart vStart)/2;\n    heat = deltaU+work;\n    Column[\n      Join[\n        {\n          Style[\"Нагрев газа под поршнем с пружиной\", 17, Bold],\n          Pane[textLine[{\"Одноатомный идеальный газ медленно расширяется под поршнем с пружиной. Давление линейно растёт от \", pStart, \" до \", pEnd, \" кПа, объём — от \", vStart, \" до \", vEnd, \" л. Найдите работу газа, изменение внутренней энергии и полученную теплоту.\"}], 430],\n    ListLinePlot[{{vStart,pStart},{vEnd,pEnd}}, Frame->True, FrameLabel->{\"V, л\",\"p, кПа\"}, PlotMarkers->Automatic, PlotRange->All, ImageSize->245]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Интеграл p по V равен площади трапеции. Для одноатомного газа ΔU = 3(p₂V₂ − p₁V₁)/2. В этих единицах кПа·л = Дж. Сложи ΔU и работу.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"A = \", work, \" Дж, ΔU = \", deltaU, \" Дж, Q = \", heat, \" Дж.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Тепловой контакт двух камер", "question": "В двух жёстких камерах находятся 1 и 2 моль одноатомного идеального газа. Объёмы 20 и 30 л, начальные температуры 240 и 420 К. Через перегородку проходит тепло, газ через неё не проходит. Снаружи система теплоизолирована. Найдите конечную температуру, давления в камерах и суммарное изменение энтропии. R = 8.31 Дж/(моль·К).", "method": "Приравняй потерю внутренней энергии горячего газа к приросту холодного. Найди давления отдельно по pV = nRT. Для каждой камеры при постоянном объёме ΔS = 3nR ln(Tкон/Tнач)/2.", "topic": "gas", "filename": "06-thermal-mixing.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{nLeft = 1, nRight = 2, tLeft = 240, tRight = 420, volumeLeft = 20, volumeRight = 30, gasConstant = 8.31, \n    showAnswer = False},\n  Module[{finalTemperature, finalPressures, entropy, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    finalTemperature = (nLeft tLeft+nRight tRight)/(nLeft+nRight);\n    finalPressures = gasConstant finalTemperature {nLeft/volumeLeft,nRight/volumeRight};\n    entropy = 3 gasConstant (nLeft Log[finalTemperature/tLeft]+nRight Log[finalTemperature/tRight])/2;\n    Column[\n      Join[\n        {\n          Style[\"Тепловой контакт двух камер\", 17, Bold],\n          Pane[textLine[{\"В двух жёстких камерах находятся \", nLeft, \" и \", nRight, \" моль одноатомного идеального газа. Объёмы \", volumeLeft, \" и \", volumeRight, \" л, начальные температуры \", tLeft, \" и \", tRight, \" К. Через перегородку проходит тепло, газ через неё не проходит. Снаружи система теплоизолирована. Найдите конечную температуру, давления в камерах и суммарное изменение энтропии. R = \", gasConstant, \" Дж/(моль·К).\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Приравняй потерю внутренней энергии горячего газа к приросту холодного. Найди давления отдельно по pV = nRT. Для каждой камеры при постоянном объёме ΔS = 3nR ln(Tкон/Tнач)/2.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"Tкон = \", finalTemperature, \" К, p₁ ≈ \", NumberForm[finalPressures[[1]],{5,2}], \" кПа, p₂ ≈ \", NumberForm[finalPressures[[2]],{5,2}], \" кПа, ΔS ≈ \", NumberForm[entropy,{5,3}], \" Дж/К.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Точка равенства кинетической и потенциальной энергий", "question": "Тело начинает гармонические колебания из правого крайнего положения. Амплитуда 6 см, период 8 с. В какой точке и через какое время кинетическая энергия впервые сравняется с потенциальной? Потенциальная энергия отсчитывается от равновесия.", "method": "При равных энергиях kx²/2 равна половине полной энергии kA²/2. До первого прохождения равновесия x положителен. Реши cos(2πt/T)=1/√2.", "topic": "waves", "filename": "07-oscillator-energy.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{amplitude = 6, period = 8, \n    showAnswer = False},\n  Module[{coordinate, time, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    coordinate = amplitude/Sqrt[2];\n    time = period/8;\n    Column[\n      Join[\n        {\n          Style[\"Точка равенства кинетической и потенциальной энергий\", 17, Bold],\n          Pane[textLine[{\"Тело начинает гармонические колебания из правого крайнего положения. Амплитуда \", amplitude, \" см, период \", period, \" с. В какой точке и через какое время кинетическая энергия впервые сравняется с потенциальной? Потенциальная энергия отсчитывается от равновесия.\"}], 430],\n    Plot[amplitude Cos[2 Pi t/period], {t,0,period}, Frame->True, FrameLabel->{\"t, с\",\"x, см\"}, ImageSize->245]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"При равных энергиях kx²/2 равна половине полной энергии kA²/2. До первого прохождения равновесия x положителен. Реши cos(2πt/T)=1/√2.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"x = \", coordinate, \" см, t = \", time, \" с.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Компенсация двух колебаний третьим", "question": "На тело действуют два независимых линейных гармонических воздействия. Их вклады в смещение равны 3 cos(ωt) и 4 sin(ωt), значения в сантиметрах. Период 2 с. Какой вклад B cos(ωt+φ) даст полное взаимное погашение? Найдите B и φ в [0,2π).", "method": "Коэффициенты третьей гармоники при cos и sin должны компенсировать исходные. Поэтому B cos φ = −A₁ и B sin φ = A₂. Найди B по Пифагору и фазу во второй четверти.", "topic": "waves", "filename": "08-oscillator-superposition.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{ampCos = 3, ampSin = 4, period = 2, \n    showAnswer = False},\n  Module[{resultant, oppositePhase, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    resultant = Sqrt[ampCos^2+ampSin^2];\n    oppositePhase = Mod[Pi-ArcTan[ampCos,ampSin],2 Pi];\n    Column[\n      Join[\n        {\n          Style[\"Компенсация двух колебаний третьим\", 17, Bold],\n          Pane[textLine[{\"На тело действуют два независимых линейных гармонических воздействия. Их вклады в смещение равны \", ampCos, \" cos(ωt) и \", ampSin, \" sin(ωt), значения в сантиметрах. Период \", period, \" с. Какой вклад B cos(ωt+φ) даст полное взаимное погашение? Найдите B и φ в [0,2π).\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Коэффициенты третьей гармоники при cos и sin должны компенсировать исходные. Поэтому B cos φ = −A₁ и B sin φ = A₂. Найди B по Пифагору и фазу во второй четверти.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"B = \", resultant, \" см, φ ≈ \", NumberForm[N[oppositePhase],{5,3}], \" рад.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Минимальное время проезда с ограничением скорости", "question": "Тележка должна проехать 220 м по прямой из покоя и остановиться на финише. Модуль ускорения ограничен 2 м/с², скорость — 20 м/с. Определите минимальное время движения и укажите, успеет ли тележка двигаться с постоянной скоростью.", "method": "Сначала разгоняйся с максимальным ускорением, затем при необходимости держи предельную скорость и в конце тормози. Для симметричных разгона и торможения расстояние равно vпик²/a. Если его хватает на весь путь, участка с постоянной скоростью нет.", "topic": "motion", "filename": "09-speed-cap.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{distance = 220, maxSpeed = 20, maxAccel = 2, \n    showAnswer = False},\n  Module[{speedReached, accelTime, cruiseTime, totalTime, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    speedReached = Min[maxSpeed,Sqrt[distance maxAccel]];\n    accelTime = speedReached/maxAccel;\n    cruiseTime = (distance-speedReached^2/maxAccel)/speedReached;\n    totalTime = 2 accelTime+cruiseTime;\n    Column[\n      Join[\n        {\n          Style[\"Минимальное время проезда с ограничением скорости\", 17, Bold],\n          Pane[textLine[{\"Тележка должна проехать \", distance, \" м по прямой из покоя и остановиться на финише. Модуль ускорения ограничен \", maxAccel, \" м/с², скорость — \", maxSpeed, \" м/с. Определите минимальное время движения и укажите, успеет ли тележка двигаться с постоянной скоростью.\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Сначала разгоняйся с максимальным ускорением, затем при необходимости держи предельную скорость и в конце тормози. Для симметричных разгона и торможения расстояние равно vпик²/a. Если его хватает на весь путь, участка с постоянной скоростью нет.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"Минимальное время \", totalTime, \" с. Пиковая скорость \", speedReached, \" м/с. Равномерный участок \", cruiseTime, \" с.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Время реакции по следам торможения", "question": "Скорость машины при появлении сигнала была 18 м/с. До торможения она сохраняла скорость, затем замедлялась равномерно до остановки. До полной остановки пройдено 36 м, из них 27 м — с нажатой педалью тормоза. Найдите время реакции, ускорение при торможении и общее время остановки.", "method": "Вычти тормозной путь из общего и раздели на начальную скорость. Для торможения используй 0 = v₀² + 2as. Найди длительность торможения по v = v₀ + at.", "topic": "motion", "filename": "10-reaction-and-braking.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{initialSpeed = 18, skidLength = 27, totalDistance = 36, \n    showAnswer = False},\n  Module[{reactionTime, acceleration, brakingTime, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    If[!(0 < skidLength <= totalDistance), Return[\"Проверьте расстояния.\"]];\n    reactionTime = (totalDistance-skidLength)/initialSpeed;\n    acceleration = -initialSpeed^2/(2 skidLength);\n    brakingTime = -initialSpeed/acceleration;\n    Column[\n      Join[\n        {\n          Style[\"Время реакции по следам торможения\", 17, Bold],\n          Pane[textLine[{\"Скорость машины при появлении сигнала была \", initialSpeed, \" м/с. До торможения она сохраняла скорость, затем замедлялась равномерно до остановки. До полной остановки пройдено \", totalDistance, \" м, из них \", skidLength, \" м — с нажатой педалью тормоза. Найдите время реакции, ускорение при торможении и общее время остановки.\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Вычти тормозной путь из общего и раздели на начальную скорость. Для торможения используй 0 = v₀² + 2as. Найди длительность торможения по v = v₀ + at.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"tреакц = \", reactionTime, \" с, a = \", acceleration, \" м/с², tобщ = \", reactionTime+brakingTime, \" с.\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Оценка изменения высоты по касательной плоскости", "question": "Поверхность задана z = 2x² + 3xy. В точке (1; 2) постройте касательную плоскость. Оцените высоту после приращений Δx = 1/10, Δy = -1/5 и найдите абсолютную ошибку оценки.", "method": "Найди обе частные производные в базовой точке. Формула плоскости z ≈ z₀+zₓΔx+zᵧΔy. Подставь приращения в плоскость, затем отдельно в исходную функцию и сравни.", "topic": "partial", "filename": "11-tangent-plane.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{coefX = 2, coefXY = 3, xBase = 1, yBase = 2, dx = 1/10, dy = -1/5, \n    showAnswer = False},\n  Module[{z, gx, gy, approximate, exact, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    z[x_,y_] := coefX x^2+coefXY x y;\n    gx = 2 coefX xBase+coefXY yBase;\n    gy = coefXY xBase;\n    approximate = z[xBase,yBase]+gx dx+gy dy;\n    exact = z[xBase+dx,yBase+dy];\n    Column[\n      Join[\n        {\n          Style[\"Оценка изменения высоты по касательной плоскости\", 17, Bold],\n          Pane[textLine[{\"Поверхность задана z = \", coefX, \"x² + \", coefXY, \"xy. В точке (\", xBase, \"; \", yBase, \") постройте касательную плоскость. Оцените высоту после приращений Δx = \", dx, \", Δy = \", dy, \" и найдите абсолютную ошибку оценки.\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Найди обе частные производные в базовой точке. Формула плоскости z ≈ z₀+zₓΔx+zᵧΔy. Подставь приращения в плоскость, затем отдельно в исходную функцию и сравни.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"Плоскость z = \", z[xBase,yBase], \" + \", gx, \"(x − \", xBase, \") + \", gy, \"(y − \", yBase, \"). Оценка \", approximate, \", ошибка \", Abs[approximate-exact], \".\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}, {"title": "Касательная к неявно заданной кривой", "question": "Кривая задана уравнением x² + 2xy + y² = 9. Найдите наклон касательной и запишите её уравнение в точке (1; 2).", "method": "Дифференцируй F(x,y(x)) = const. Получишь Fₓ + Fᵧy′ = 0. Вычисли обе производные в заданной точке и вырази наклон.", "topic": "partial", "filename": "12-implicit-curve.wl", "wolfram": "(* Edit the parameters on the next two lines. Set showAnswer to True for the teacher's copy. *)\nModule[{coef = 2, xBase = 1, yBase = 2, \n    showAnswer = False},\n  Module[{c, fx, fy, slope, textLine},\n    textLine[parts_List] := StringJoin[Map[If[StringQ[#], #, ToString[#, TraditionalForm]] &, parts]];\n    c = xBase^2+coef xBase yBase+yBase^2;\n    fx = 2 xBase+coef yBase;\n    fy = coef xBase+2 yBase;\n    slope = -fx/fy;\n    Column[\n      Join[\n        {\n          Style[\"Касательная к неявно заданной кривой\", 17, Bold],\n          Pane[textLine[{\"Кривая задана уравнением x² + \", coef, \"xy + y² = \", c, \". Найдите наклон касательной и запишите её уравнение в точке (\", xBase, \"; \", yBase, \").\"}], 430]\n        },\n        If[showAnswer,\n          {Style[\"Ход решения\", Bold], Pane[\"Дифференцируй F(x,y(x)) = const. Получишь Fₓ + Fᵧy′ = 0. Вычисли обе производные в заданной точке и вырази наклон.\", 430],\n            Style[\"Ответ\", Bold], Pane[textLine[{\"y′ = \", slope, \". Касательная y − \", yBase, \" = (\", slope, \")(x − \", xBase, \").\"}], 430]},\n          {}\n        ]\n      ],\n      Spacings -> 1.15,\n      BaseStyle -> {FontSize -> 12}\n    ]\n  ]\n]\n"}];
+const catalogueArchive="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";
+function decodePrototype(input) {
+  return input.replace(/\\:([0-9a-f]{4})/gi,(_,hex)=>String.fromCodePoint(parseInt(hex,16)))
+    .replace(/\\\[([A-Za-z]+)\]/g, (_match,name)=>' '+name+' ');
+}
+function detectPrototype(input) {
+  const decoded = decodePrototype(input);
+  return prototypeTopics.filter(topic=>topic.signatures.some(pattern=>pattern.test(decoded)));
+}
+const idea = (title, difference, question, method, answer) => ({title,difference,question,method,answer});
+
+function inertiaIdeas() {
+  const L=rand(2,5), M=rand(2,6), q=rand(1,4), m=rand(1,5), lo=rand(1,2), hi=lo+rand(2,6);
+  return [
+    idea('Подобрать положение оси','Обратная задача по заданному моменту инерции.',
+      'Однородный стержень длиной '+2*L+' м и массой '+M+' кг. Ось перпендикулярна стержню и пересекает его. В каких точках провести ось, чтобы I = '+f(7*M*L*L/12)+' кг·м²? Данное значение округлено до тысячных.',
+      'Отними Iс = Mℓ²/12 от заданного I. По теореме Штейнера d = √((I − Iс)/M). Отложи d в обе стороны от середины.',
+      'Примерно '+f(L/2)+' м и '+f(3*L/2)+' м от одного конца.'),
+    idea('Сравнить две проволочные рамки','Главное неизвестное — отношение моментов инерции.',
+      'Кольцо радиуса '+L+' м и квадратная рамка сделаны из одинаковой однородной проволоки с одинаковой общей длиной. Оси проходят через центры и перпендикулярны плоскостям. Во сколько раз I кольца больше I квадрата?',
+      'Приравняй периметры, получи сторону a = πR/2. Для квадрата сложи четыре момента по Штейнеру. У кольца каждая точка на расстоянии R от оси.',
+      'Iкольца/Iквадрата = 12/π² ≈ 1,216.'),
+    idea('Найти массу добавленного груза','Требуемый момент инерции задаётся заранее.',
+      'Стержень длиной '+L+' м и массой '+M+' кг вращается вокруг оси через свой конец, перпендикулярной стержню. На свободный конец крепят точечный груз. Какой должна быть его масса, чтобы момент инерции вырос на '+q*L*L+' кг·м²?',
+      'У груза ΔI = mℓ². Подели заданное приращение на квадрат расстояния.',
+      q+' кг.'),
+    idea('Найти подвес составного стержня','Равновесие груза и стержня определяет положение подвеса.',
+      'На концах однородного стержня длиной '+2*L+' м и массой '+m+' кг закрепили грузы '+lo+' и '+hi+' кг. Где сделать подвес, чтобы стержень висел горизонтально?',
+      'Возьми координаты грузов 0 и ℓ, координату центра стержня ℓ/2. Найди средневзвешенную координату по массам.',
+      f(L*(m+2*hi)/(m+lo+hi))+' м от лёгкого груза.')
+  ];
+}
+function hingeIdeas() {
+  const L=rand(2,6), M=2*rand(2,6), m=rand(1,8), g=9.8;
+  return [
+    idea('Проверить, хватит ли прочности троса','Из ограничения силы находится допустимая масса.',
+      'Горизонтальная однородная балка длиной '+L+' м и массой '+M+' кг закреплена шарниром слева. Справа её держит трос под углом 30° к балке. Трос выдерживает '+f(g*(M+2*m))+' Н. Какой максимальный груз можно подвесить справа? g = 9,8 м/с².',
+      'Запиши моменты относительно шарнира. T·sin 30°·L = Mg·L/2 + mg·L. Возьми предельное натяжение.',
+      m+' кг.'),
+    idea('Вычислить реакцию шарнира','Ищем две компоненты реакции опоры.',
+      'Балка длиной '+L+' м и массой '+M+' кг горизонтальна. Левый конец на шарнире, правый удерживает вертикальный трос. Груз '+m+' кг висит на расстоянии L/4 от шарнира. Найдите компоненты реакции шарнира. g = 9,8 м/с².',
+      'Найди T из равновесия моментов. Вертикальная реакция равна (M+m)g − T. Горизонтальных сил, кроме возможной реакции, нет.',
+      'Rₓ = 0, Rᵧ = '+f(g*(M/2+3*m/4))+' Н вверх.'),
+    idea('Найти работу при изменении ориентации','Вопрос о разности высот центра масс.',
+      'Однородная балка длиной '+L+' м и массой '+M+' кг поворачивается вокруг шарнира на одном конце из горизонтального положения на 30° вниз. Найдите работу силы тяжести. g = 9,8 м/с².',
+      'Центр масс находится на L/2 от шарнира. Вертикальное опускание равно (L/2)sin 30°. Умножь его на Mg.',
+      f(M*g*L/4)+' Дж.')
+  ];
+}
+function gasIdeas() {
+  const p=rand(2,4), v=rand(1,3), w=v+rand(1,3), k=rand(2,4);
+  return [
+    idea('Восстановить давление по работе цикла','Обратная задача по площади на p–V диаграмме.',
+      'Газ проходит прямоугольный цикл по часовой стрелке между объёмами '+v+' и '+w+' л. Нижнее давление '+100*p+' кПа, работа газа '+100*k*(w-v)+' Дж. Найдите верхнее давление.',
+      'Работа за цикл — площадь прямоугольника. Раздели работу на ΔV и прибавь нижнее давление. 1 кПа·л = 1 Дж.',
+      100*(p+k)+' кПа.'),
+    idea('Сравнить два пути между одними состояниями','Сравнение теплоты при одинаковом изменении внутренней энергии.',
+      'Одноатомный идеальный газ переводят из ('+100*p+' кПа, '+v+' л) в ('+200*p+' кПа, '+w+' л). Путь А — сначала изохорный нагрев, затем изобарное расширение. Путь Б — сначала изобарное расширение, затем изохорный нагрев. Где больше полученная теплота и на сколько?',
+      'ΔU одинакова. Изохоры работы не дают. Найди разность работ расширения на двух давлениях и используй Q = ΔU + A.',
+      'На пути А больше на '+100*p*(w-v)+' Дж.'),
+    idea('Удвоение давления при сжатии','Нужно сравнить конечные объёмы разных процессов.',
+      'Идеальный одноатомный газ занимает '+v+' л. В двух опытах его сжимают из одинакового начального состояния до удвоения давления. В первом опыте процесс изотермический, во втором адиабатический. В каком опыте конечный объём больше? Найдите оба объёма.',
+      'Для изотермы используй pV = const. Для адиабаты pV^(5/3) = const.',
+      'При адиабате больше. Vизот ≈ '+f(v/2)+' л, Vад ≈ '+f(v/2**.6)+' л.')
+  ];
+}
+function waveIdeas() {
+  const A=rand(2,5), T=2*rand(2,5), n=rand(2,4);
+  return [
+    idea('Подобрать амплитуду из ограничения ускорения','По допустимому ускорению восстанавливается амплитуда.',
+      'Период гармонических колебаний '+T+' с. Модуль ускорения не должен превышать '+A+'π²/'+(T*T/4)+' м/с². Найдите максимально допустимую амплитуду.',
+      'Найди ω = 2π/T. Возьми aмакс = ω²A и вырази A.',
+      A+' м.'),
+    idea('Найти путь за часть периода','Нужно учесть направление движения и разворот.',
+      'Тело начинает движение из положения максимального отклонения '+A+' см. Период '+T+' с. Найдите перемещение и путь за первые 3/4 периода.',
+      'Тело проходит от +A через 0 к −A за половину периода. Следующая четверть заканчивается в 0.',
+      'Перемещение −'+A+' см, путь '+3*A+' см.'),
+    idea('Определить частоту по отношению максимумов','Период находится через скорости и ускорения.',
+      'Для гармонических колебаний aмакс/vмакс = '+n+'π с⁻¹. Найдите частоту и период.',
+      'Раздели aмакс = ω²A на vмакс = ωA. Затем f = ω/(2π), T = 1/f.',
+      'f = '+f(n/2)+' Гц, T = '+f(2/n)+' с.')
+  ];
+}
+function motionIdeas() {
+  const a=rand(1,3), T=rand(3,5), v=a*T, D=v*T/2, L=rand(2,5);
+  return [
+    idea('Найти момент возвращения','Координата задана, время требуется восстановить.',
+      'Тело стартует из x = 0 со скоростью '+v+' м/с и движется с постоянным ускорением −'+a+' м/с². Через сколько секунд оно вернётся в x = 0? Какой путь успеет пройти?',
+      'Реши x(t)=v₀t + at²/2=0 и возьми положительный корень. Найди точку разворота из v=0. Путь равен удвоенному расстоянию до неё.',
+      't = '+2*T+' с, S = '+2*D+' м.'),
+    idea('Найти нужное торможение','Требуемое ускорение определяется по тормозному пути.',
+      'Скорость тела '+v+' м/с. Оно должно остановиться после '+f(D)+' м равнозамедленного движения. Определите ускорение и время торможения.',
+      'Положи vкон² = 0 в формуле vкон² = v₀² + 2aΔx. Время получи из vкон = v₀ + at.',
+      'a = −'+a+' м/с², t = '+T+' с.'),
+    idea('Догнать равномерно движущееся тело','Ищем пересечение двух законов движения.',
+      'Два тела стартуют в одной точке. Первое движется со скоростью '+a*L+' м/с, второе начинает из покоя с ускорением '+2*a+' м/с² в том же направлении. Когда и где второе догонит первое?',
+      'Приравняй x₁ = vt и x₂ = at²/2. Отбрось начальный корень t=0.',
+      'Через '+L+' с на расстоянии '+a*L*L+' м.')
+  ];
+}
+function partialIdeas(){
+  const m=rand(1,4), n=rand(2,5);
+  return [
+    idea('Найти направление наибольшего роста','Частные производные используются как компоненты градиента.',
+      'Для f(x,y) = '+m+'x² + '+n+'xy найдите единичное направление наибольшего роста в точке (1; 0).',
+      'Вычисли обе частные производные в точке и раздели полученный вектор на его длину.',
+      'Направление пропорционально вектору ('+2*m+'; '+n+'). Норма этого вектора равна √'+(4*m*m+n*n)+'.'),
+    idea('Найти точку минимума','Из двух производных получается система уравнений.',
+      'Найдите минимум f(x,y) = (x − '+m+')² + '+n+'(y − x)².',
+      'Приравняй производную по y к нулю, подставь y=x в производную по x. Сумма квадратов подтверждает минимум.',
+      'Точка ('+m+'; '+m+'), значение 0.'),
+    idea('Вывести производную вдоль траектории','Нужно учесть изменение сразу двух переменных.',
+      'Дано f(x,y) = x² + '+n+'xy. По траектории x(t)=t, y(t)='+m+'t² найдите df/dt при t=1.',
+      'Примени цепное правило df/dt = fₓx′ + fᵧy′. Подставь координаты и производные траектории при t=1.',
+      'df/dt = '+(2+3*n*m)+'.')
+  ];
+}
+const ideaGenerators = {inertia:inertiaIdeas, hinge:hingeIdeas, gas:gasIdeas, waves:waveIdeas, motion:motionIdeas, partial:partialIdeas};
+function showPrototype(active){
+  prototypeState.active=active;
+  $('regularContent').hidden=active;
+  $('prototypePanel').hidden=!active;
+  $('prototypeTab').setAttribute('aria-pressed',String(active));
+  if(active) document.querySelectorAll('.tabs button:not(#prototypeTab)').forEach(button=>button.setAttribute('aria-pressed','false'));
+  $('code').hidden=active;
+  if(active && !$('catalogueCards').hasChildNodes()) renderCatalogue();
+}
+function generatePrototype(){
+  const input=$('prototypeInput').value.trim(), selectedTopic=$('prototypeTopic').value;
+  const matches=detectPrototype(input);
+  const topic=selectedTopic?prototypeTopics.find(item=>item.id===selectedTopic):matches.length===1?matches[0]:null;
+  prototypeState.cards=[];
+  $('prototypeCards').replaceChildren();
+  $('prototypeCards').hidden=true;
+  const status=$('prototypeStatus');
+  if(!input){status.textContent='Вставь код задачи Mathematica или загрузи файл.';return;}
+  if(!topic){
+    status.textContent=matches.length?'В коде несколько тем. Выбери нужную в списке.':'Тема по коду не определилась. Выбери её в списке или добавь текст условия из Mathematica.';
+    return;
+  }
+  const decoded=decodePrototype(input);
+  const sameQuestion = {
+    'Подобрать положение оси': /(?:най[дт][а-я]*|подобра[а-я]*)\s+(?:положени[а-я]+\s+оси|место\s+оси)/iu,
+    'Сравнить две проволочные рамки': /сравн[а-я]*\s+(?:два\s+момента|моменты|рамки)|во\s+сколько\s+раз/iu,
+    'Найти массу добавленного груза': /най[дт][а-я]*\s+масс[ау]\s+(?:добавленного\s+)?груза/iu,
+    'Найти подвес составного стержня': /центр[а-я]*\s+масс|точк[ау]\s+подвеса/iu,
+    'Вычислить реакцию шарнира': /реакци[яию]\s+(шарнира|опоры)/iu,
+    'Найти работу при изменении ориентации': /работ[ау]\s+силы\s+тяжести/iu,
+    'Восстановить давление по работе цикла': /най[дт][а-я]*\s+(?:верхнее|нижнее)\s+давление/iu,
+    'Определить частоту по отношению максимумов': /най[дт][а-я]*\s+частот[уы]/iu,
+    'Подобрать амплитуду из ограничения ускорения': /най[дт][а-я]*\s+максимальн[а-я]+\s+амплитуд/iu,
+    'Найти момент возвращения': /верн[её]тся\s+в|момент\s+возвращения/iu,
+    'Найти нужное торможение': /тормозн[а-я]+\s+пут|время\s+торможения/iu,
+    'Догнать равномерно движущееся тело': /догонит|догнать/iu,
+    'Найти точку минимума': /най[дт][а-я]*\s+минимум/iu,
+    'Найти направление наибольшего роста': /направлени[а-я]+\s+наибольшего\s+роста/iu
+  };
+  const lowercase=decoded.toLowerCase();
+  const fromCatalogue=catalogue.filter(card=>card.topic===topic.id && !lowercase.includes(card.title.toLowerCase()));
+  const newIdeas=ideaGenerators[topic.id]().filter(card=>!sameQuestion[card.title]?.test(decoded));
+  prototypeState.cards=[...fromCatalogue,...newIdeas];
+  if(!prototypeState.cards.length){
+    status.textContent='Для этой темы найденные постановки уже встречаются в прототипе. Вставь код одной задачи.';
+    return;
+  }
+  status.textContent=(selectedTopic?'Выбранная тема — ':'Тема по коду — ')+topic.name+'.';
+  $('prototypeCards').hidden=false;
+  $('prototypeCards').append(makeText('h2','Подборка по прототипу'));
+  prototypeState.cards.forEach((card,index)=>$('prototypeCards').append(renderPrototypeCard(card,index)));
+}
+function makeText(tag,value,className){
+  const element=document.createElement(tag);
+  element.textContent=value;
+  if(className) element.className=className;
+  return element;
+}
+function downloadBlob(blob,filename){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+function openWolfram(card=null){
+  prototypeState.selected=prototypeState.active?card:null;
+  const nativeCode=Boolean(prototypeState.selected?.wolfram);
+  $('stepsOption').hidden=nativeCode;
+  $('keysLabel').textContent=nativeCode?'Включить ход решения и ответ':prototypeState.active?'Добавить ответы':'Добавить ответы с новой страницы';
+  if(prototypeState.active){
+    $('withKeys').checked=false;
+    $('withSteps').checked=false;
+  }
+  exportWL();
+  $('copy').textContent='Копировать';
+  $('modal').showModal();
+}
+function renderPrototypeCard(card,index){
+  const section=document.createElement('section');
+  section.className='prototype-card';
+  const topic=prototypeTopics.find(item=>item.id===card.topic);
+  section.append(
+    makeText('h2',(index+1)+'. '+card.title),
+    makeText('p',card.difference||topic?.name||'', 'small'),
+    makeText('p',card.question)
+  );
+  const details=document.createElement('details');
+  const summary=makeText('summary',card.answer?'Ход решения и ответ':'Ход решения');
+  details.append(summary,makeText('p',card.method+(card.answer?' Ответ. '+card.answer:'')));
+  const toolbar=document.createElement('footer');
+  const codeButton=makeText('button','Код Mathematica');
+  codeButton.type='button';
+  codeButton.onclick=()=>openWolfram(card);
+  toolbar.append(codeButton);
+  section.append(details,toolbar);
+  return section;
+}
+function visibleCatalogue(){
+  const topic=$('catalogueTopic').value;
+  return topic?catalogue.filter(card=>card.topic===topic):catalogue;
+}
+function renderCatalogue(){
+  $('catalogueCards').replaceChildren(...visibleCatalogue().map(renderPrototypeCard));
+}
+function exportPrototype(){
+  const selected=prototypeState.selected;
+  if(selected?.wolfram){
+    $('wl').value=selected.wolfram.replace('showAnswer = False','showAnswer = '+($('withKeys').checked?'True':'False'));
+    return;
+  }
+  const exportCards=selected?[selected]:prototypeState.cards.length?prototypeState.cards:visibleCatalogue();
+  const styled=(value,size)=>'Style['+JSON.stringify(value)+','+size+(size>11?',Bold':'')+',FontFamily->"Arial"]';
+  const lines=exportCards.flatMap((card,i)=>[
+    styled((i+1)+'. '+card.title,15), 'Pane['+styled(card.question,11)+',400]',
+    ...($('withSteps').checked?['Pane['+styled(card.method,11)+',400]']:[]),
+    ...($('withKeys').checked&&card.answer?['Pane['+styled('Ответ. '+card.answer,11)+',400]']:[])
+  ]);
+  $('wl').value='CreateDocument[{Cell[BoxData[ToBoxes[Column[{'+lines.join(',\n')+'},Spacings->1.1]]],"Output",ShowCellLabel->False]},WindowTitle->"Новые задачи по прототипу"]';
+}
+$('prototypeTopic').replaceChildren(new Option('Определить по коду',''),...prototypeTopics.map(t=>new Option(t.name,t.id)));
+$('prototypeTab').onclick=()=>showPrototype(true);
+$('prototypeGenerate').onclick=generatePrototype;
+$('prototypeExample').onclick=()=>{
+  $('prototypeInput').value=examplePrototype;
+  $('prototypeTopic').value='';
+  generatePrototype();
+};
+$('catalogueTopic').replaceChildren(new Option('Все темы',''),...prototypeTopics.map(t=>new Option(t.name,t.id)));
+$('catalogueTopic').onchange=renderCatalogue;
+$('downloadBank').onclick=()=>{
+  const bytes=Uint8Array.from(atob(catalogueArchive),symbol=>symbol.charCodeAt(0));
+  downloadBlob(new Blob([bytes],{type:'application/zip'}),'wolfram-prototypes.zip');
+};
+init()
+</script></html>
